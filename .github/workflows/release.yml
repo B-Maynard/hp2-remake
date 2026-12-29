@@ -28,10 +28,11 @@ env:
   # HP2_ARTIFACT_DIR, never ad-hoc in the tree. Every step that references it
   # runs under `set -u`, so it must be defined at workflow scope or the job
   # aborts before it can publish anything.
-  HP2_ARTIFACT_DIR: ${{ github.workspace }}/out/release-artifacts
+  HP2_ARTIFACT_DIR: ${{ github.workspace }}/original/out/release-artifacts
 
 jobs:
   publish:
+    defaults: {run: {working-directory: original}}
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
@@ -169,7 +170,7 @@ jobs:
             "${bump_dir}"
 
           cd "${bump_dir}"
-          python3 Build/stamp_cask.py \
+          python3 original/Build/stamp_cask.py \
             --cask Casks/harry-potter-2.rb \
             --version "${version}" \
             --sha256 "${sha256}"

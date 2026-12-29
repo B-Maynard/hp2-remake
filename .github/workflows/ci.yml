@@ -12,6 +12,7 @@ concurrency:
 
 jobs:
   build:
+    defaults: {run: {working-directory: original}}
     # The macOS preset requires a native Apple silicon host. Linux has
     # separate arm64 and x64 jobs below.
     runs-on: macos-15
@@ -71,7 +72,7 @@ jobs:
 
       - name: Agent and required-test contracts
         env:
-          HP2_ARTIFACT_DIR: ${{ github.workspace }}/out/macos-arm64/Testing/HP2/agent_ci/Artifacts
+          HP2_ARTIFACT_DIR: ${{ github.workspace }}/original/out/macos-arm64/Testing/HP2/agent_ci/Artifacts
         run: |
           set -euo pipefail
           mkdir -p "$HP2_ARTIFACT_DIR"
@@ -90,7 +91,7 @@ jobs:
 
       - name: Build
         env:
-          HP2_ARTIFACT_DIR: ${{ github.workspace }}/out/macos-arm64/Testing/HP2/native_header_refresh/Artifacts
+          HP2_ARTIFACT_DIR: ${{ github.workspace }}/original/out/macos-arm64/Testing/HP2/native_header_refresh/Artifacts
         run: |
           python3 -B Build/refresh_native_provenance.py --record-build-state --preset macos-arm64 --build-dir out/macos-arm64
           cmake --build --preset macos-arm64
@@ -98,7 +99,7 @@ jobs:
       - name: Refresh generated-header provenance
         # Record late outputs, but reject any regeneration that changes their bytes.
         env:
-          HP2_ARTIFACT_DIR: ${{ github.workspace }}/out/macos-arm64/Testing/HP2/native_header_refresh/Artifacts
+          HP2_ARTIFACT_DIR: ${{ github.workspace }}/original/out/macos-arm64/Testing/HP2/native_header_refresh/Artifacts
         run: python3 -B Build/refresh_native_provenance.py --preset macos-arm64 --build-dir out/macos-arm64
 
       # A fresh GitHub checkout has no game data — the data directories are
@@ -142,10 +143,11 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
           path: |
-            out/macos-arm64/Testing/Temporary/
-            out/macos-arm64/Testing/HP2/*/Artifacts/
+            original/out/macos-arm64/Testing/Temporary/
+            original/out/macos-arm64/Testing/HP2/*/Artifacts/
 
   linux-x64:
+    defaults: {run: {working-directory: original}}
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     steps:
@@ -153,7 +155,7 @@ jobs:
 
       - name: Rust workspace tests
         env:
-          HP2_ARTIFACT_DIR: ${{ github.workspace }}/out/linux-x64/Testing/HP2/workspace_cargo/Artifacts
+          HP2_ARTIFACT_DIR: ${{ github.workspace }}/original/out/linux-x64/Testing/HP2/workspace_cargo/Artifacts
         run: |
           set -euo pipefail
           mkdir -p "$HP2_ARTIFACT_DIR"/{Home,Tmp,Config,Cache,Data}
@@ -194,7 +196,7 @@ jobs:
 
       - name: Agent and required-test contracts
         env:
-          HP2_ARTIFACT_DIR: ${{ github.workspace }}/out/linux-x64/Testing/HP2/agent_ci/Artifacts
+          HP2_ARTIFACT_DIR: ${{ github.workspace }}/original/out/linux-x64/Testing/HP2/agent_ci/Artifacts
         run: |
           set -euo pipefail
           mkdir -p "$HP2_ARTIFACT_DIR"
@@ -213,20 +215,21 @@ jobs:
 
       - name: Build verification binaries
         env:
-          HP2_ARTIFACT_DIR: ${{ github.workspace }}/out/linux-x64/Testing/HP2/native_header_refresh/Artifacts
+          HP2_ARTIFACT_DIR: ${{ github.workspace }}/original/out/linux-x64/Testing/HP2/native_header_refresh/Artifacts
         run: |
           python3 -B Build/refresh_native_provenance.py --record-build-state --preset linux-x64 --build-dir out/linux-x64
           cmake --build --preset linux-x64 --target hp2_verification_binaries
 
       - name: Refresh generated-header provenance
         env:
-          HP2_ARTIFACT_DIR: ${{ github.workspace }}/out/linux-x64/Testing/HP2/native_header_refresh/Artifacts
+          HP2_ARTIFACT_DIR: ${{ github.workspace }}/original/out/linux-x64/Testing/HP2/native_header_refresh/Artifacts
         run: python3 -B Build/refresh_native_provenance.py --preset linux-x64 --build-dir out/linux-x64
 
       - name: Test (data-none profile)
         run: xvfb-run -a ctest --preset linux-x64 --no-tests=error -L data-none --output-on-failure
 
   linux-arm64:
+    defaults: {run: {working-directory: original}}
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04-arm
     steps:
@@ -234,7 +237,7 @@ jobs:
 
       - name: Rust workspace tests
         env:
-          HP2_ARTIFACT_DIR: ${{ github.workspace }}/out/linux-arm64/Testing/HP2/workspace_cargo/Artifacts
+          HP2_ARTIFACT_DIR: ${{ github.workspace }}/original/out/linux-arm64/Testing/HP2/workspace_cargo/Artifacts
         run: |
           set -euo pipefail
           mkdir -p "$HP2_ARTIFACT_DIR"/{Home,Tmp,Config,Cache,Data}
@@ -275,7 +278,7 @@ jobs:
 
       - name: Agent and required-test contracts
         env:
-          HP2_ARTIFACT_DIR: ${{ github.workspace }}/out/linux-arm64/Testing/HP2/agent_ci/Artifacts
+          HP2_ARTIFACT_DIR: ${{ github.workspace }}/original/out/linux-arm64/Testing/HP2/agent_ci/Artifacts
         run: |
           set -euo pipefail
           mkdir -p "$HP2_ARTIFACT_DIR"
@@ -294,14 +297,14 @@ jobs:
 
       - name: Build verification binaries
         env:
-          HP2_ARTIFACT_DIR: ${{ github.workspace }}/out/linux-arm64/Testing/HP2/native_header_refresh/Artifacts
+          HP2_ARTIFACT_DIR: ${{ github.workspace }}/original/out/linux-arm64/Testing/HP2/native_header_refresh/Artifacts
         run: |
           python3 -B Build/refresh_native_provenance.py --record-build-state --preset linux-arm64 --build-dir out/linux-arm64
           cmake --build --preset linux-arm64 --target hp2_verification_binaries
 
       - name: Refresh generated-header provenance
         env:
-          HP2_ARTIFACT_DIR: ${{ github.workspace }}/out/linux-arm64/Testing/HP2/native_header_refresh/Artifacts
+          HP2_ARTIFACT_DIR: ${{ github.workspace }}/original/out/linux-arm64/Testing/HP2/native_header_refresh/Artifacts
         run: python3 -B Build/refresh_native_provenance.py --preset linux-arm64 --build-dir out/linux-arm64
 
       - name: Test (data-none profile)
