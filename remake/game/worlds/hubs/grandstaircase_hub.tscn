@@ -1,0 +1,83 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://worlds/hubs/grandstaircase_hub.gd" id="1_gs"]
+[ext_resource type="PackedScene" path="res://actors/player_rig.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://presentation/hud/game_hud.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://actors/portal_trigger.gd" id="4_portal"]
+
+[node name="GrandstaircaseHub" type="Node3D"]
+script = ExtResource("1_gs")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 14, 6)
+light_energy = 1.2
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 9.0)
+
+[node name="Portals" type="Node3D" parent="."]
+
+[node name="PortalEntryHall" type="Area3D" parent="Portals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14.5)
+script = ExtResource("4_portal")
+stable_id = "gs_portal_entryhall"
+target_visit = "Entryhall_hub"
+label_text = "Entry Hall"
+
+[node name="PortalGrounds" type="Area3D" parent="Portals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 0, 14.5)
+script = ExtResource("4_portal")
+stable_id = "gs_portal_grounds"
+target_visit = "Grounds_hub"
+label_text = "Hogwarts Grounds"
+
+[node name="PortalGreatHall" type="Area3D" parent="Portals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 0, 14.5)
+script = ExtResource("4_portal")
+stable_id = "gs_portal_greathall"
+target_visit = "GreatHall_G"
+label_text = "Great Hall"
+
+[node name="PortalLessonSkurge" type="Area3D" parent="Portals"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.5, 0, -5.0)
+script = ExtResource("4_portal")
+stable_id = "gs_portal_lesson_skurge"
+target_visit = "LessonSkurge"
+label_text = "Skurge Lesson"
+accent_color = Color(0.24, 0.92, 0.45, 1)
+
+[node name="PortalChallengeSkurge" type="Area3D" parent="Portals"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -14.5, 0, 2.0)
+script = ExtResource("4_portal")
+stable_id = "gs_portal_challenge_skurge"
+target_visit = "ChallengeSkurge"
+required_spell = "skurge"
+label_text = "Skurge Challenge"
+accent_color = Color(0.24, 0.92, 0.45, 1)
+
+[node name="PortalLessonSpongify" type="Area3D" parent="Portals"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 14.5, 0, -5.0)
+script = ExtResource("4_portal")
+stable_id = "gs_portal_lesson_spongify"
+target_visit = "LessonSpongify"
+label_text = "Spongify Lesson"
+accent_color = Color(0.88, 0.38, 0.98, 1)
+
+[node name="PortalChallengeSpongify" type="Area3D" parent="Portals"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 14.5, 0, 2.0)
+script = ExtResource("4_portal")
+stable_id = "gs_portal_challenge_spongify"
+target_visit = "ChallengeSpongify"
+required_spell = "spongify"
+label_text = "Spongify Challenge"
+accent_color = Color(0.88, 0.38, 0.98, 1)
+
+[node name="PortalSlytherin" type="Area3D" parent="Portals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.5)
+script = ExtResource("4_portal")
+stable_id = "gs_portal_slytherin"
+target_visit = "SlytherinInfiltration"
+label_text = "Slytherin Dungeon"
+accent_color = Color(0.18, 0.72, 0.35, 1)
+
+[node name="GameHud" parent="." instance=ExtResource("3_hud")]

@@ -1,0 +1,67 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://worlds/hubs/grounds_hub.gd" id="1_gr"]
+[ext_resource type="PackedScene" path="res://actors/player_rig.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://presentation/hud/game_hud.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://actors/portal_trigger.gd" id="4_portal"]
+
+[node name="GroundsHub" type="Node3D"]
+script = ExtResource("1_gr")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 18, 8)
+light_energy = 1.35
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 10.0)
+
+[node name="Portals" type="Node3D" parent="."]
+
+[node name="PortalEntryHall" type="Area3D" parent="Portals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15.5)
+script = ExtResource("4_portal")
+stable_id = "gr_portal_entryhall"
+target_visit = "Entryhall_hub"
+label_text = "Entry Hall"
+
+[node name="PortalGrandStaircase" type="Area3D" parent="Portals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 15.5)
+script = ExtResource("4_portal")
+stable_id = "gr_portal_grandstaircase"
+target_visit = "Grandstaircase_hub"
+label_text = "Grand Staircase"
+
+[node name="PortalLessonDiffindo" type="Area3D" parent="Portals"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15.5, 0, -3.0)
+script = ExtResource("4_portal")
+stable_id = "gr_portal_lesson_diffindo"
+target_visit = "LessonDiffindo"
+label_text = "Herbology (Diffindo Lesson)"
+accent_color = Color(0.45, 0.85, 0.26, 1)
+
+[node name="PortalChallengeDiffindo" type="Area3D" parent="Portals"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15.5, 0, 4.0)
+script = ExtResource("4_portal")
+stable_id = "gr_portal_challenge_diffindo"
+target_visit = "ChallengeDiffindo"
+required_spell = "diffindo"
+label_text = "Diffindo Challenge"
+accent_color = Color(0.45, 0.85, 0.26, 1)
+
+[node name="PortalQuidditch" type="Area3D" parent="Portals"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15.5, 0, 2.0)
+script = ExtResource("4_portal")
+stable_id = "gr_portal_quidditch"
+target_visit = "QuidditchPractice"
+label_text = "Quidditch Stadium"
+accent_color = Color(0.24, 0.88, 0.45, 1)
+
+[node name="PortalAragog" type="Area3D" parent="Portals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15.5)
+script = ExtResource("4_portal")
+stable_id = "gr_portal_aragog"
+target_visit = "AragogBoss"
+label_text = "Forbidden Forest (Aragog)"
+accent_color = Color(0.75, 0.24, 0.24, 1)
+
+[node name="GameHud" parent="." instance=ExtResource("3_hud")]

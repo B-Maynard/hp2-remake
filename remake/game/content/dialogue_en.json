@@ -1,0 +1,85 @@
+{
+  "privet_dr": [
+    {
+      "speaker": "Narrator",
+      "text": "Number Four, Privet Drive —",
+      "duration": 2.2
+    },
+    {
+      "speaker": "Narrator",
+      "text": "a warm late-summer night before the second year begins.",
+      "duration": 3.9
+    },
+    {
+      "speaker": "Ron",
+      "text": "Psst! Harry! Grab your trunk — we're getting you out of here!",
+      "duration": 3.9
+    },
+    {
+      "speaker": "Harry",
+      "text": "You brought a flying car? Hold on, I'm climbing in!",
+      "duration": 3.5
+    }
+  ],
+  "flying_ford": [
+    {
+      "speaker": "Narrator",
+      "text": "Above the cloudbank, the enchanted blue saloon",
+      "duration": 3.8
+    },
+    {
+      "speaker": "Narrator",
+      "text": "streaks north toward the Scottish highlands.",
+      "duration": 3.2
+    },
+    {
+      "speaker": "Ron",
+      "text": "There's the castle! Wait — the engine's sputtering! Brace yourself!",
+      "duration": 4.3
+    }
+  ],
+  "willow_arrival": [
+    {
+      "speaker": "Narrator",
+      "text": "The car skids to a halt at the edge of the courtyard",
+      "duration": 4.2
+    },
+    {
+      "speaker": "Narrator",
+      "text": "beneath the looming branches of the Whomping Willow.",
+      "duration": 3.7
+    },
+    {
+      "speaker": "Harry",
+      "text": "The courtyard gate is locked.",
+      "duration": 2.2
+    },
+    {
+      "speaker": "Harry",
+      "text": "Maybe Flipendo can push that stone block onto the floor plate.",
+      "duration": 4.1
+    }
+  ],
+  "ending": [
+    {
+      "speaker": "Headmaster",
+      "text": "The Chamber of Secrets is closed and Hogwarts is safe!",
+      "duration": 3.9
+    },
+    {
+      "speaker": "Headmaster",
+      "text": "Final House Points: {points}.",
+      "duration": 2.6
+    },
+    {
+      "speaker": "Credits",
+      "text": "Chamber of Secrets Remake — Independent Godot 4.8 + Rust Prototype.",
+      "duration": 4.6
+    },
+    {
+      "speaker": "Credits",
+      "text": "Thank you for playing!",
+      "duration": 1.9
+    }
+  ]
+}

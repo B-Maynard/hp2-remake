@@ -2,3 +2,14 @@
 *.translation
 /export_credentials.cfg
 /exports/
+/rust/target/
+/game/bin/*.so
+/game/bin/*.dylib
+/game/bin/*.dll
+/game/.godot/
+
+__pycache__/
+
+# Locally prepared gameplay art for the PC playtest
+/game/presentation/models/harry_pc.glb
+/game/presentation/models/harry_pc.glb.import

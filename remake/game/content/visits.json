@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "visits": {
+    "Startup": { "title": "Main Menu", "scene": "res://worlds/startup/startup_menu.tscn", "playable": false },
+    "PrivetDr": { "title": "Privet Drive", "scene": "res://worlds/privet_dr/privet_dr.tscn", "playable": false, "next_visit": "FlyingFordCutScene" },
+    "FlyingFordCutScene": { "title": "Journey to Hogwarts", "scene": "res://worlds/flying_ford/flying_ford_cutscene.tscn", "playable": false, "next_visit": "Adv1Willow" },
+    "Adv1Willow": { "title": "The Whomping Willow Courtyard", "scene": "res://worlds/adv1_willow/adv1_willow.tscn", "playable": true },
+    "WillowBoss": { "title": "Whomping Willow Encounter", "scene": "res://worlds/adv1_willow/willow_boss.tscn", "playable": true },
+    "Entryhall_hub": { "title": "Hogwarts Entry Hall", "scene": "res://worlds/entryhall_hub/entryhall_hub.tscn", "playable": true },
+    "Grandstaircase_hub": { "title": "Grand Staircase", "scene": "res://worlds/hubs/grandstaircase_hub.tscn", "playable": true },
+    "Grounds_hub": { "title": "Hogwarts Grounds", "scene": "res://worlds/hubs/grounds_hub.tscn", "playable": true },
+    "GreatHall_G": { "title": "The Great Hall", "scene": "res://worlds/hubs/great_hall.tscn", "playable": true },
+    "LessonRictusempra": { "title": "Rictusempra Lesson", "scene": "res://worlds/lessons/lesson_rictusempra.tscn", "playable": true },
+    "ChallengeRictusempra": { "title": "Rictusempra Challenge", "scene": "res://worlds/challenges/challenge_rictusempra.tscn", "playable": true },
+    "LessonSkurge": { "title": "Skurge Lesson", "scene": "res://worlds/lessons/lesson_skurge.tscn", "playable": true },
+    "ChallengeSkurge": { "title": "Skurge Challenge", "scene": "res://worlds/challenges/challenge_skurge.tscn", "playable": true },
+    "LessonDiffindo": { "title": "Diffindo Lesson", "scene": "res://worlds/lessons/lesson_diffindo.tscn", "playable": true },
+    "ChallengeDiffindo": { "title": "Diffindo Challenge", "scene": "res://worlds/challenges/challenge_diffindo.tscn", "playable": true },
+    "LessonSpongify": { "title": "Spongify Lesson", "scene": "res://worlds/lessons/lesson_spongify.tscn", "playable": true },
+    "ChallengeSpongify": { "title": "Spongify Challenge", "scene": "res://worlds/challenges/challenge_spongify.tscn", "playable": true },
+    "Duel01": { "title": "Dueling Club", "scene": "res://worlds/duel/duel_01.tscn", "playable": true },
+    "QuidditchPractice": { "title": "Quidditch Flight Session", "scene": "res://worlds/quidditch/quidditch_practice.tscn", "playable": true },
+    "BeanBonusRoom": { "title": "Bean Bonus Room", "scene": "res://worlds/bonus/bean_bonus_room.tscn", "playable": true },
+    "SlytherinInfiltration": { "title": "Slytherin Infiltration", "scene": "res://worlds/stealth/slytherin_infiltration.tscn", "playable": true },
+    "AragogBoss": { "title": "Aragog's Lair", "scene": "res://worlds/bosses/aragog_boss.tscn", "playable": true },
+    "BasiliskBoss": { "title": "The Chamber of Secrets", "scene": "res://worlds/bosses/basilisk_boss.tscn", "playable": true },
+    "TestRoomFlipendo": { "title": "Flipendo Test Room", "scene": "res://worlds/test_room/flipendo_test_room.tscn", "playable": true }
+  }
+}

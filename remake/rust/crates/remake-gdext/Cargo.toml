@@ -1,0 +1,13 @@
+[package]
+name = "remake-gdext"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+godot = { version = "0.5.6", features = ["api-4-7"] }
+remake-core = { path = "../remake-core" }
+serde_json = "1.0"

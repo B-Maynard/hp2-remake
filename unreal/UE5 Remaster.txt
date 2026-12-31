@@ -1,0 +1,55 @@
+HARRY   /   UE5 REMASTER TEST
+Windows x64   /   Unreal Engine 5.9   /   DirectX 12   /   Shader Model 6
+
+Use the existing private Harry Comparison folder. Close any running viewer,
+then extract the update there. HarryStudio, HarryComparison and media should
+be three folders next to one another. Keep the existing media folder.
+
+Double-click Build UE5 Remaster.cmd. This builds the new project, prepares
+the materials, packages the viewer, checks the clips and starts the app.
+The first build can take several minutes for shaders. The console reports
+status while Unreal is working. The original viewer remains available.
+
+Double-click Play UE5 Remaster.cmd for later runs. The new Windows folder
+is StudioOutput\Windows. Keep it intact if moving the finished build.
+The new build writes StudioLogs. In case of a failure, check Compile.log
+for the C++ build, Prepare.log for materials or Playback-*.log for startup.
+
+SOFT FINISH UPDATE
+
+After extracting, run Build UE5 Remaster.cmd again. The new default is
+Soft. Press Space to freeze a pose, then M to compare Soft and Original
+finish. The studio backlight changes on both models. The new hair, cloth
+and skin settings apply only to the UE5 remaster. Press L for neutral
+light and then M to compare just the materials at fixed illumination.
+
+WHAT TO LOOK FOR
+
+The left side shows the previous port as rendered by Unreal. The right
+side shows the new UE5 version. Both use the same lighting, animation
+clock, camera angle and underlying paint. Press Home, then F. Drag slowly
+to inspect the eyes, glasses, brow, nose and sculpted hair. Press F8
+twice to compare them at the same location. R returns to a full view.
+Use L to switch between neutral and studio lighting.
+
+1   Previous port                 2   UE5 remaster
+3   Port and UE5 side by side     4   Original PC
+5   Original PC and port          F8  Swap port and UE5
+F   Face                          B   Back
+R   Reset camera                  L   Change lighting
+Arrow keys   Change clip          Space   Pause or play
+Home   Freeze first frame         Tab   Hide or show labels
+Drag   Orbit and move vertically  Wheel   Zoom solo
+Esc    Quit
+
+Unreal builds the new surface in C++ from the interpolated character data.
+Curved subdivision, sculpted detail, swept locks and two convex lenses
+bring the mesh from 36,346 to 146,440 triangles. The editor creates
+seven portrait materials. Skin uses subsurface shading. Hair, cloth and
+skin get separate surface detail, and the lenses use a simulated window
+reflection. The geometry and normal calculations run on the CPU.
+
+This is an appearance test with 11 baked animations. It reuses the pose
+tracks and HD paint. There is no new skeleton, cloth simulation, groom
+simulation or Lumen scene. The startup check runs without rendering.
+Please keep the media and builds private.

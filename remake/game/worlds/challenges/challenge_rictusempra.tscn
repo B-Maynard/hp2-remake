@@ -1,0 +1,57 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://worlds/challenges/challenge_rictusempra.gd" id="1_ch"]
+[ext_resource type="PackedScene" path="res://actors/player_rig.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://presentation/hud/game_hud.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://actors/challenge_star.gd" id="4_star"]
+[ext_resource type="Script" path="res://actors/spell_target.gd" id="5_target"]
+[ext_resource type="Script" path="res://actors/portal_trigger.gd" id="6_portal"]
+
+[node name="ChallengeRictusempra" type="Node3D"]
+script = ExtResource("1_ch")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 14, 6)
+light_energy = 1.25
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 11.5)
+
+[node name="Stars" type="Node3D" parent="."]
+
+[node name="Star01" type="Area3D" parent="Stars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 0.9, 6.0)
+script = ExtResource("4_star")
+stable_id = "ch_rict_star_01"
+
+[node name="Star02" type="Area3D" parent="Stars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0, 0.9, 1.5)
+script = ExtResource("4_star")
+stable_id = "ch_rict_star_02"
+
+[node name="Star03" type="Area3D" parent="Stars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 0.9, -5.5)
+script = ExtResource("4_star")
+stable_id = "ch_rict_star_03"
+
+[node name="Star04" type="Area3D" parent="Stars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.9, -11.0)
+script = ExtResource("4_star")
+stable_id = "ch_rict_star_04"
+
+[node name="CreatureTarget" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.05, -5.0)
+script = ExtResource("5_target")
+stable_id = "ch_rict_firecrab_01"
+target_kind = "pushable_block"
+box_size = Vector3(1.1, 0.8, 1.1)
+
+[node name="ExitPortal" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.2)
+script = ExtResource("6_portal")
+stable_id = "ch_rict_exit_portal"
+target_visit = "Entryhall_hub"
+label_text = "Finish Challenge"
+accent_color = Color(1.0, 0.82, 0.24, 1)
+
+[node name="GameHud" parent="." instance=ExtResource("3_hud")]

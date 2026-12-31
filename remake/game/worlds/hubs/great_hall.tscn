@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://worlds/hubs/great_hall.gd" id="1_gh"]
+[ext_resource type="PackedScene" path="res://actors/player_rig.tscn" id="2_player"]
+[ext_resource type="Script" path="res://app/cutscene_player.gd" id="3_cutscene"]
+[ext_resource type="PackedScene" path="res://presentation/hud/game_hud.tscn" id="4_hud"]
+[ext_resource type="Script" path="res://actors/portal_trigger.gd" id="5_portal"]
+
+[node name="GreatHall" type="Node3D"]
+script = ExtResource("1_gh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 18, 8)
+light_color = Color(1.0, 0.90, 0.70, 1)
+light_energy = 1.35
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 13.0)
+
+[node name="PortalEntryHall" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17.5)
+script = ExtResource("5_portal")
+stable_id = "gh_portal_entryhall"
+target_visit = "Entryhall_hub"
+label_text = "Return to Entry Hall"
+
+[node name="CutscenePlayer" type="Node" parent="."]
+script = ExtResource("3_cutscene")
+
+[node name="GameHud" parent="." instance=ExtResource("4_hud")]

@@ -1,0 +1,122 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://worlds/entryhall_hub/entryhall_hub.gd" id="1_hub"]
+[ext_resource type="PackedScene" path="res://actors/player_rig.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://presentation/hud/game_hud.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://actors/portal_trigger.gd" id="4_portal"]
+[ext_resource type="Script" path="res://actors/bean_pickup.gd" id="5_bean"]
+
+[sub_resource type="Environment" id="Evening"]
+background_mode = 1
+background_color = Color(0.12, 0.14, 0.21, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.66, 0.72, 0.96, 1)
+ambient_light_energy = 0.38
+tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 0.55
+ssao_intensity = 2.5
+fog_enabled = true
+fog_light_color = Color(0.32, 0.34, 0.5, 1)
+fog_density = 0.003
+
+[node name="EntryhallHub" type="Node3D"]
+script = ExtResource("1_hub")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Evening")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 14, 6)
+light_color = Color(1.0, 0.92, 0.78, 1)
+light_energy = 0.4
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 7.0)
+
+[node name="Portals" type="Node3D" parent="."]
+
+[node name="PortalLesson" type="Area3D" parent="Portals"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.6, 0, -3.0)
+script = ExtResource("4_portal")
+stable_id = "hub_portal_lesson_rictusempra"
+target_visit = "LessonRictusempra"
+label_text = "Defense Lesson (Rictusempra)"
+accent_color = Color(0.85, 0.38, 1.0, 1)
+
+[node name="PortalChallenge" type="Area3D" parent="Portals"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.6, 0, 4.0)
+script = ExtResource("4_portal")
+stable_id = "hub_portal_challenge_rictusempra"
+target_visit = "ChallengeRictusempra"
+required_spell = "rictusempra"
+label_text = "Rictusempra Challenge"
+accent_color = Color(1.0, 0.78, 0.22, 1)
+
+[node name="PortalDuel" type="Area3D" parent="Portals"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 13.6, 0, -3.0)
+script = ExtResource("4_portal")
+stable_id = "hub_portal_duel_01"
+target_visit = "Duel01"
+label_text = "Dueling Club"
+accent_color = Color(0.95, 0.28, 0.32, 1)
+
+[node name="PortalQuidditch" type="Area3D" parent="Portals"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 13.6, 0, 4.0)
+script = ExtResource("4_portal")
+stable_id = "hub_portal_quidditch"
+target_visit = "QuidditchPractice"
+label_text = "Quidditch Pitch"
+accent_color = Color(0.24, 0.88, 0.45, 1)
+
+[node name="PortalCourtyard" type="Area3D" parent="Portals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.6)
+script = ExtResource("4_portal")
+stable_id = "hub_portal_courtyard"
+target_visit = "Adv1Willow"
+label_text = "Courtyard"
+accent_color = Color(0.32, 0.72, 0.96, 1)
+
+[node name="PortalGrandStaircase" type="Area3D" parent="Portals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -13.6)
+script = ExtResource("4_portal")
+stable_id = "hub_portal_grandstaircase"
+target_visit = "Grandstaircase_hub"
+label_text = "Grand Staircase"
+accent_color = Color(0.78, 0.56, 0.96, 1)
+
+[node name="PortalGrounds" type="Area3D" parent="Portals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 13.6)
+script = ExtResource("4_portal")
+stable_id = "hub_portal_grounds"
+target_visit = "Grounds_hub"
+label_text = "Hogwarts Grounds"
+accent_color = Color(0.36, 0.85, 0.42, 1)
+
+[node name="PortalGreatHall" type="Area3D" parent="Portals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -13.6)
+script = ExtResource("4_portal")
+stable_id = "hub_portal_greathall"
+target_visit = "GreatHall_G"
+label_text = "Great Hall"
+accent_color = Color(0.98, 0.82, 0.28, 1)
+
+[node name="PortalBasilisk" type="Area3D" parent="Portals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13.6)
+script = ExtResource("4_portal")
+stable_id = "hub_portal_basilisk"
+target_visit = "BasiliskBoss"
+required_flag = "aragog_defeated"
+label_text = "Chamber of Secrets"
+accent_color = Color(0.16, 0.86, 0.36, 1)
+
+[node name="Collectibles" type="Node3D" parent="."]
+
+[node name="HubBean01" type="Area3D" parent="Collectibles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 0.55, 2.0)
+script = ExtResource("5_bean")
+stable_id = "hub_bean_01"
+bean_value = 2
+tint = Color(0.35, 0.78, 1.0, 1)
+
+[node name="GameHud" parent="." instance=ExtResource("3_hud")]

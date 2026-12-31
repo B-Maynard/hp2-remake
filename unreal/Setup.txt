@@ -1,0 +1,38 @@
+Harry comparison | Windows x64 prerequisites for Unreal Engine 5.9 | v2
+
+1. Extract the whole helper ZIP. You can use any folder.
+2. Close Visual Studio Installer and double-click Set Up Unreal Tools.cmd.
+   Enter Y to open Microsoft setup. Review the components and select
+   Install or Modify. Allow the Windows administrator prompt if asked.
+   This needs Internet access and several GB of free disk space.
+3. If asked to restart, do so and run this helper again to verify.
+4. When the checks pass, open the ORIGINAL Harry Comparison folder and
+   double-click Build and Run Unreal.cmd again.
+
+For "Could not find NetFxSDK install dir" (SwarmInterface)
+In Visual Studio Installer, find the Build Tools installation, then choose
+Modify > Individual components. Search for ".NET Framework 4.8 SDK".
+Check that exact item and select Modify. The runtime, targeting pack
+alone and Unreal's bundled dotnet SDK do not supply this component.
+
+If the component is already selected and setup cannot detect it, close
+the installer and use Microsoft's .NET Framework 4.8 Developer Pack.
+https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48
+Rerun this helper after installation. It checks the NETFXSDK registry
+entry and the x64 library and header. It does not edit the registry.
+
+The helper can be run again to check the installation. It does not change
+the Unreal installation, your project or the prepared character files.
+
+Manual alternative
+Open Visual Studio Installer and select Modify for Visual Studio 2026 or
+Build Tools. If neither is installed, get Microsoft C++ Build Tools at
+https://learn.microsoft.com/en-us/cpp/overview/acquire-msvc
+
+Select Desktop development with C++ in Build Tools, or Game development
+with C++ in the full IDE. Under Individual components, check MSVC Build
+Tools for x64/x86, Windows 11 SDK (10.0.26100.x) and .NET Framework 4.8
+SDK. Select Install or Modify. UE 5.9 accepts 10.0.22621.0 as its minimum Windows SDK.
+
+If the build still fails, keep the first error and Logs\Compile.log
+from the original kit. The final exit code alone does not identify the cause.

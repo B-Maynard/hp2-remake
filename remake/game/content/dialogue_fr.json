@@ -1,0 +1,95 @@
+{
+  "privet_dr": [
+    {
+      "speaker": "Narrator",
+      "text": "Au 4, Privet Drive…",
+      "duration": 2.2,
+      "speaker_name": "Narrateur"
+    },
+    {
+      "speaker": "Narrator",
+      "text": "une douce nuit d’été, à la veille de la rentrée.",
+      "duration": 3.9,
+      "speaker_name": "Narrateur"
+    },
+    {
+      "speaker": "Ron",
+      "text": "Psst ! Harry ! Prends ta malle, on te sort de là !",
+      "duration": 3.9
+    },
+    {
+      "speaker": "Harry",
+      "text": "Une voiture volante ? Attends, je monte !",
+      "duration": 3.5
+    }
+  ],
+  "flying_ford": [
+    {
+      "speaker": "Narrator",
+      "text": "Au-dessus des nuages, la berline bleue enchantée",
+      "duration": 3.8,
+      "speaker_name": "Narrateur"
+    },
+    {
+      "speaker": "Narrator",
+      "text": "file vers les montagnes d’Écosse.",
+      "duration": 3.2,
+      "speaker_name": "Narrateur"
+    },
+    {
+      "speaker": "Ron",
+      "text": "Voilà le château ! Le moteur tousse… Accroche-toi !",
+      "duration": 4.3
+    }
+  ],
+  "willow_arrival": [
+    {
+      "speaker": "Narrator",
+      "text": "La voiture dérape et s’arrête au bord de la cour,",
+      "duration": 4.2,
+      "speaker_name": "Narrateur"
+    },
+    {
+      "speaker": "Narrator",
+      "text": "sous les branches menaçantes du Saule Cogneur.",
+      "duration": 3.7,
+      "speaker_name": "Narrateur"
+    },
+    {
+      "speaker": "Harry",
+      "text": "La grille de la cour est fermée.",
+      "duration": 2.3
+    },
+    {
+      "speaker": "Harry",
+      "text": "Et si je poussais ce bloc sur la dalle avec Flipendo ?",
+      "duration": 4.1
+    }
+  ],
+  "ending": [
+    {
+      "speaker": "Headmaster",
+      "text": "La Chambre des Secrets est fermée. Poudlard est sauvé !",
+      "duration": 3.9,
+      "speaker_name": "Directeur"
+    },
+    {
+      "speaker": "Headmaster",
+      "text": "Total des points de la maison : {points}.",
+      "duration": 3.1,
+      "speaker_name": "Directeur"
+    },
+    {
+      "speaker": "Credits",
+      "text": "Remake de la Chambre des Secrets — Prototype sous Godot 4.8 et Rust.",
+      "duration": 4.7,
+      "speaker_name": "Générique"
+    },
+    {
+      "speaker": "Credits",
+      "text": "Merci d’avoir joué !",
+      "duration": 1.9,
+      "speaker_name": "Générique"
+    }
+  ]
+}

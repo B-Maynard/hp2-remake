@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://worlds/adv1_willow/adv1_willow.gd" id="1_willow"]
+[ext_resource type="PackedScene" path="res://actors/player_rig.tscn" id="2_player"]
+[ext_resource type="Script" path="res://app/cutscene_player.gd" id="3_cutscene"]
+[ext_resource type="PackedScene" path="res://presentation/hud/game_hud.tscn" id="4_hud"]
+[ext_resource type="Script" path="res://actors/portal_trigger.gd" id="5_portal"]
+
+[node name="Adv1Willow" type="Node3D"]
+script = ExtResource("1_willow")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 8, 22, 6)
+light_color = Color(0.68, 0.78, 1.0, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="ArrivalCamera" type="Camera3D" parent="."]
+transform = Transform3D(0.45, -0.18, 0.87, 0, 0.98, 0.20, -0.89, -0.09, 0.44, 21.8, 4.6, 8.8)
+fov = 56.0
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17.304, 0.05, 4.662)
+
+[node name="Targets" type="Node3D" parent="."]
+
+[node name="Collectibles" type="Node3D" parent="."]
+
+[node name="Movers" type="Node3D" parent="."]
+
+[node name="SaveBooks" type="Node3D" parent="."]
+
+[node name="WillowExitPortal" type="Area3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4.473, 5.376, -61.992)
+script = ExtResource("5_portal")
+stable_id = "willow_to_hogwarts_portal"
+target_visit = "Grounds_hub"
+required_flag = "willow_ron_freed"
+label_text = "Hogwarts Grounds"
+
+[node name="CutscenePlayer" type="Node" parent="."]
+script = ExtResource("3_cutscene")
+
+[node name="GameHud" parent="." instance=ExtResource("4_hud")]
